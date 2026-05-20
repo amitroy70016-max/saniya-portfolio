@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saniya Sarkar | Portfolio</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Dark Mode variables (Default) */
+        :root {
+            --bg-dark: #0f0c1b;
+            --card-bg: #1e1b2e;
+            --text-light: #f5f6fa;
+            --text-muted: #a4b0be;
+            --primary-color: #6c5ce7;
+            --secondary-color: #d63031;
+            --app-bg: #25213b;
+            --border-color: rgba(108, 92, 231, 0.2);
+        }
+
+        /* Light Mode variables */
+        [data-theme="light"] {
+            --bg-dark: #f1f2f6;
+            --card-bg: #ffffff;
+            --text-light: #2f3542;
+            --text-muted: #747d8c;
+            --primary-color: #5352ed;
+            --secondary-color: #ff4757;
+            --app-bg: #f8f9fa;
+            --border-color: rgba(83, 82, 237, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 12, 27, 0.1);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Theme Toggle Button */
+        .theme-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-light);
+            border-radius: 2px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, rgba(108, 92, 231, 0.15) 0%, var(--bg-dark) 70%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .typing-text {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            min-height: 40px;
+            margin-bottom: 30px;
+        }
+
+        .typing-cursor {
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-grid, .exp-skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* LIVE DEMO EMBEDDED SCREEN */
+        .live-demo-window {
+            background: #111;
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 4px solid #333;
+            margin-top: 30px;
+        }
+
+        .window-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #222;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        /* KATHAK INSIDE APP INTERFACE */
+        .kathak-app {
+            background: var(--app-bg);
+            color: var(--text-light);
+            padding: 25px;
+            border-radius: 0 0 10px 10px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .app-header h3 {
+            color: #e67e22;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Art Forms Gallery Style */
+        .art-forms-title {
+            margin: 20px 0 10px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .art-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .art-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .art-img-placeholder {
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .art-card p {
+            padding: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Attendance Box Styling */
+        .attendance-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .attendance-form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: end;
+        }
+
+        @media (max-width: 600px) {
+            .attendance-form-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Guru Boxes */
+        .gurus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .guru-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .guru-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* CRUD Component layout style */
+        .booking-system {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+        }
+
+        .booking-form {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-light);
+            outline: none;
+        }
+
+        .booking-table-container {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th { color: var(--primary-color); }
+
+        .btn-cancel {
+            background: var(--secondary-color);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* CONTACT SECTION */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: flex; }
+            .about-grid, .exp-skills-grid, .booking-system { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Responsive Navbar -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">Saniya.</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Light Mode</button>
+                <div class="menu-toggle" id="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi, I am <span>Saniya Sarkar</span></h1>
+            <div class="typing-text"><span id="typed"></span><span class="typing-cursor">|</span></div>
+            <a href="#projects" class="btn">Explore Live Demo</a>
+        </div>
+    </section>
+
+    <!-- 3. About Me Section -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3>Who I Am</h3>
+                <p style="margin-top: 15px; line-height: 1.6; color: var(--text-muted);">
+                    Student passionate about web development, AI, and modern technology. Experienced in creating dynamic workflows and user interfaces from scratch.
+                </p>
+            </div>
+            <div class="card">
+                <h3>My GitHub Workspace</h3>
+                <p style="margin-top: 15px; line-height: 1.6; color: var(--text-muted);">
+                    You can track all my core engineering code repositories and version logs directly at my official handle:
+                </p>
+                <a href="https://github.com/saniyasarkar139-cmd" target="_blank" style="color: var(--primary-color); display: inline-block; margin-top: 10px; font-weight: bold; text-decoration: none;">
+                    GitHub: saniyasarkar139-cmd ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills & 5. Experience Section -->
+    <section id="experience" class="reveal">
+        <div class="exp-skills-grid">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">Experience</h2>
+                <div class="card">
+                    <h4 style="color: var(--primary-color);">Internship Instructor</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">Generative AI & Web Development</p>
+                    <p style="line-height: 1.5; color: var(--text-muted);">
+                        Taught over 100 students in an internship programme on Generative AI and Web Development.
+                    </p>
+                </div>
+            </div>
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">Skills</h2>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML5 / CSS3</span>
+                    <span class="skill-tag">Vanilla JavaScript</span>
+                    <span class="skill-tag">DOM Manipulation</span>
+                    <span class="skill-tag">CRUD Architecture</span>
+                    <span class="skill-tag">Light/Dark Engine</span>
+                    <span class="skill-tag">UI App Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Projects Showcase Section (With Embedded App Screen) -->
+    <section id="projects" class="reveal">
+        <h2 class="section-title">Live Project Window</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px;">
+            Below is a live, functional CRUD Demo application representing Saniya Dance Academy.
+        </p>
+
+        <!-- TO-DO WORKSPACE STYLED CONTAINER BOX -->
+        <div class="live-demo-window">
+            <div class="window-header">
+                <div class="window-dots">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <span>saniya-dance-academy-live-demo.exe</span>
+            </div>
+
+            <!-- APPLICATION WORKSPACE INTERNAL LAYER -->
+            <div class="kathak-app">
+                <div class="app-header">
+                    <h3>Saniya Dance Academy</h3>
+                    <p>Kathak Heritage Learning Desk & Dynamic Booking System</p>
+                </div>
+
+                <!-- Classical Kathak Forms & Mudras Gallery -->
+                <h5 class="art-forms-title">✨ Classical Kathak Forms & Mudras</h5>
+                <div class="art-gallery">
+                    <div class="art-card">
+                        <div class="art-img-placeholder">💃</div>
+                        <p>Gat Nikas</p>
+                    </div>
+                    <div class="art-card">
+                        <div class="art-img-placeholder">🌀</div>
+                        <p>Chakkars (Turns)</p>
+                    </div>
+                    <div class="art-card">
+                        <div class="art-img-placeholder">🙏</div>
+                        <p>Abhinaya Expression</p>
+                    </div>
+                </div>
+
+                <!-- UPDATED FEATURE: Daily Student Attendance Portal -->
+                <div class="attendance-box">
+                    <h4 style="color: var(--secondary-color);">🔴 Daily Class Attendance Desk (For Regular Students)</h4>
+                    <p style="font-size: 0.85rem; margin-top: 5px; color: var(--text-muted);">Please provide your registered Name and Batch Number below to mark your daily presence.</p>
+                    
+                    <form onsubmit="handleAttendance(event)">
+                        <div class="attendance-form-group">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Student Name</label>
+                                <input type="text" id="attnName" required placeholder="Your Full Name">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label>Batch Number</label>
+                                <input type="text" id="attnBatch" required placeholder="e.g., Batch-03">
+                            </div>
+                            <button type="submit" class="btn" style="padding: 10px 25px; border-radius: 6px;">Submit Attendance</button>
+                        </div>
+                    </form>
+                    <p id="attendanceStatus" style="margin-top: 15px; font-weight: bold; color: #2ecc71; font-size: 0.95rem; text-align: center;"></p>
+                </div>
+
+                <!-- Guru Ji Assignment Showcase Profiles -->
+                <h5 style="margin-bottom: 12px; color: var(--primary-color);">Faculty Guru Details</h5>
+                <div class="gurus-grid">
+                    <div class="guru-card">
+                        <div class="guru-avatar">Pt</div>
+                        <h6>Pt. Rajendra Kumar</h6>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Lucknow Gharana Spec.</p>
+                    </div>
+                    <div class="guru-card">
+                        <div class="guru-avatar">Vd</div>
+                        <h6>Vidushi Shaswati Sen</h6>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Abhinaya Specialist</p>
+                    </div>
+                </div>
+
+                <!-- NEW/EXISTING STUDENT BOOKING DESK (CRUD System) -->
+                <h5 style="margin-bottom: 12px; color: var(--primary-color);">✨ New Student Registration & Booking (CRUD Desk)</h5>
+                <div class="booking-system">
+                    <!-- Create Form Panel -->
+                    <div class="booking-form">
+                        <form id="academyForm" onsubmit="addBooking(event)">
+                            <div class="form-group">
+                                <label>New Student Name</label>
+                                <input type="text" id="studName" required placeholder="Enter student name">
+                            </div>
+                            <div class="form-group">
+                                <label>Select Assigned Guru</label>
+                                <select id="guruSelect">
+                                    <option value="Pt. Rajendra Kumar">Pt. Rajendra Kumar</option>
+                                    <option value="Vidushi Shaswati Sen">Vidushi Shaswati Sen</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Batch Slot</label>
+                                <select id="timeSelect">
+                                    <option value="Morning (07:00 AM)">Morning (07:00 AM)</option>
+                                    <option value="Evening (04:00 PM)">Evening (04:00 PM)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; border-radius: 6px; padding: 10px;">Book Session & Register</button>
+                        </form>
+                    </div>
+
+                    <!-- Read/Delete Display Table Panel -->
+                    <div class="booking-table-container">
+                        <p style="font-size: 0.85rem; margin-bottom: 10px; font-weight: bold; color: var(--primary-color);">Active Admission Registry</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Instructor</th>
+                                    <th>Slot</th>
+                                    <th>Operation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appTableBody">
+                                <!-- JavaScript injects array map row layouts here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Optional placeholder for second assignment tracking info -->
+        <div class="card" style="margin-top: 30px; border: 2px dashed var(--border-color); background: transparent; text-align: center;">
+            <p style="color: var(--text-muted);">[Fitness App Details Placeholder Integration Slot]</p>
+        </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-container card">
+            <div class="contact-info">
+                <h3>Saniya Sarkar</h3>
+                <p>📩 Email: <strong>saniyasarkar139@gmail.com</strong></p>
+                <p style="margin-top: 8px;">📞 Phone Mobile: <strong>7477704599</strong></p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Message successfully logged! Saniya will reach out back shortly.');">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" required placeholder="Your Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Message Content</label>
+                    <input type="text" required placeholder="Write your context here..." style="padding-bottom: 40px;">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border-radius: 6px;">Send Message Layout</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer>
+        <p>&copy; 2026 Saniya Sarkar | Built with Pure Semantic Architecture.</p>
+    </footer>
+
+    <!-- LOGIC INTEGRATION SCRIPT -->
+    <script>
+        // Theme Alternator Toggling Module
+        function toggleTheme() {
+            const body = document.documentElement;
+            const currentTheme = body.getAttribute('data-theme');
+            const themeBtn = document.getElementById('themeBtn');
+            
+            if (currentTheme === 'light') {
+                body.removeAttribute('data-theme');
+                themeBtn.innerText = 'Light Mode';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeBtn.innerText = 'Dark Mode';
+            }
+        }
+
+        // Animated Typing String Array Configuration
+        const textArr = ["Web Developer Enthusiast", "AI Technology Student", "UI Design System Creator"];
+        let textIdx = 0;
+        let charIdx = 0;
+        let clearStage = false;
+
+        function runTypeEngine() {
+            const target = document.getElementById('typed');
+            let currentWord = textArr[textIdx];
+
+            if (!clearStage) {
+                target.innerText = currentWord.substring(0, charIdx + 1);
+                charIdx++;
+                if (charIdx === currentWord.length) {
+                    clearStage = true;
+                    setTimeout(runTypeEngine, 1800);
+                } else {
+                    setTimeout(runTypeEngine, 80);
+                }
+            } else {
+                target.innerText = currentWord.substring(0, charIdx - 1);
+                charIdx--;
+                if (charIdx === 0) {
+                    clearStage = false;
+                    textIdx = (textIdx + 1) % textArr.length;
+                    setTimeout(runTypeEngine, 300);
+                } else {
+                    setTimeout(runTypeEngine, 40);
+                }
+            }
+        }
+        runTypeEngine();
+
+        // Scroll Tracking Animation
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                let windowHeight = window.innerHeight;
+                let elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        });
+        setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('active')), 600);
+
+        // KATHAK ENGINE (Attendance Processing)
+        function handleAttendance(e) {
+            e.preventDefault();
+            const name = document.getElementById('attnName').value;
+            const batch = document.getElementById('attnBatch').value;
+            const statusBox = document.getElementById('attendanceStatus');
+            
+            statusBox.innerText = `✅ Attendance Marked! [Name: ${name}] [${batch}] at ${new Date().toLocaleTimeString()}`;
+            
+            // reset fields
+            document.getElementById('attnName').value = '';
+            document.getElementById('attnBatch').value = '';
+        }
+
+        // CRUD APPLICATION ENGINE (Booking System)
+        let records = [
+            { id: 101, name: "Riya Mukherjee", guru: "Pt. Rajendra Kumar", slot: "Morning (07:00 AM)" }
+        ];
+
+        function displayRecords() {
+            const tbody = document.getElementById('appTableBody');
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No active bookings found.</td></tr>`;
+                return;
+            }
+
+            records.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.guru}</td>
+                    <td>${item.slot}</td>
+                    <td><button class="btn-cancel" onclick="removeRecord(${item.id})">Cancel</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function addBooking(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('studName');
+            const guruEl = document.getElementById('guruSelect');
+            const slotEl = document.getElementById('timeSelect');
+
+            alert(`💳 Saniya Dance Academy Secure Gateway:\nProcessing secure admission invoice for ${nameEl.value}.\n\nTransaction Confirmed! New student registration completed.`);
+
+            records.push({
+                id: Date.now(),
+                name: nameEl.value,
+                guru: guruEl.value,
+                slot: slotEl.value
+            });
+
+            nameEl.value = '';
+            displayRecords();
+        }
+
+        function removeRecord(id) {
+            if (confirm("Cancel session appointment and remove registration?")) {
+                records = records.filter(item => item.id !== id);
+                displayRecords();
+            }
+        }
+
+        // Launch runtime configuration
+        displayRecords();
+    </script>
+</body>
+</html>
